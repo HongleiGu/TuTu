@@ -47,7 +47,7 @@ const Portfolio = () => {
         {currentArtworks.map((artwork) => (
           <div key={artwork.id} className="portfolio-item">
             <div className="portfolio-img">
-              <img src={artwork.image} alt={`Artwork ${artwork.id}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <img src={artwork.image} alt={`Artwork ${artwork.id}`} />
             </div>
           </div>
         ))}

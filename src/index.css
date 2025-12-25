@@ -135,14 +135,26 @@ ul {
 
 /* Portfolio Styles */
 .portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
+  columns: 3;
+  column-gap: 2rem;
   padding: 4rem 0;
 }
 
+@media (max-width: 1024px) {
+  .portfolio-grid {
+    columns: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .portfolio-grid {
+    columns: 1;
+  }
+}
+
 .portfolio-item {
-  background: white;
+  break-inside: avoid;
+  margin-bottom: 2rem;
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 5px 15px rgba(0,0,0,0.05);
@@ -155,9 +167,13 @@ ul {
 
 .portfolio-img {
   width: 100%;
-  height: 250px;
-  object-fit: cover;
-  background-color: #eee;
+  line-height: 0;
+}
+
+.portfolio-img img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .portfolio-info {
