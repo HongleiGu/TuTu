@@ -1,54 +1,45 @@
-import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const Portfolio = () => {
-  const [currentPage, setCurrentPage] = useState(0);
+  const navigate = useNavigate();
   
-  // Dynamically import all images from portfolio folder
-  const imageModules = import.meta.glob('../assets/portfolio/*.{jpg,jpeg,png,gif,webp}', { eager: true });
-  const artworks = Object.entries(imageModules).map(([path, module], index) => ({
-    id: index + 1,
-    image: module.default,
-    name: path.split('/').pop()
-  }));
-
-  const itemsPerPage = 6;
-  const totalPages = Math.ceil(artworks.length / itemsPerPage);
-  const startIndex = currentPage * itemsPerPage;
-  const currentArtworks = artworks.slice(startIndex, startIndex + itemsPerPage);
-
-  const nextPage = () => {
-    setCurrentPage((prev) => (prev + 1) % totalPages);
-  };
-
-  const prevPage = () => {
-    setCurrentPage((prev) => (prev - 1 + totalPages) % totalPages);
-  };
+  // Get all folders in portfolio directory
+  const projectModules = import.meta.glob('../assets/portfolio/*/*.{jpg,jpeg,png,gif,webp}', { eager: true });
+  
+  // Group images by project folder
+  const projects = {};
+  Object.keys(projectModules).forEach(path => {
+    const match = path.match(/\/portfolio\/([^\/]+)\//)
+    if (match) {
+      const projectName = match[1];
+      if (!projects[projectName]) {
+        projects[projectName] = [];
+      }
+      projects[projectName].push(projectModules[path].default);
+    }
+  });
 
   return (
     <div className="container" style={{ paddingBottom: '4rem' }}>
-      <h2 style={{ textAlign: 'center', margin: '3rem 0' }}>My Portfolio</h2>
-      <div className="portfolio-grid">
-        {currentArtworks.map((artwork) => (
-          <div key={artwork.id} className="portfolio-item">
+      <h2 style={{ textAlign: 'center', margin: '3rem 0' }}>My Projects</h2>
+      <div className="portfolio-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', padding: '2rem 0' }}>
+        {Object.entries(projects).map(([projectName, images]) => (
+          <div 
+            key={projectName} 
+            className="portfolio-item" 
+            onClick={() => navigate(`/portfolio/${projectName}`)}
+            style={{ cursor: 'pointer' }}
+          >
             <div className="portfolio-img">
-              <img src={artwork.image} alt={`Artwork ${artwork.id}`} />
+              <img src={images[0]} alt={projectName} />
+            </div>
+            <div style={{ padding: '1.5rem', textAlign: 'center' }}>
+              <h3>{projectName.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}</h3>
+              <p style={{ color: '#888', marginTop: '0.5rem' }}>{images.length} images</p>
             </div>
           </div>
         ))}
-      </div>
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '2rem', marginTop: '2rem' }}>
-        <button onClick={prevPage} className="btn" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <ChevronLeft size={20} />
-          Previous
-        </button>
-        <span style={{ fontSize: '1.1rem', fontWeight: 'bold' }}>
-          Page {currentPage + 1} of {totalPages}
-        </span>
-        <button onClick={nextPage} className="btn" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          Next
-          <ChevronRight size={20} />
-        </button>
       </div>
     </div>
   );
