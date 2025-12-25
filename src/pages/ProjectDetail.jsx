@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, ArrowLeft, Grid, Image } from 'lucide-react';
+import LazyImage from '../components/LazyImage';
 
 const ProjectDetail = () => {
   const { projectName } = useParams();
@@ -94,7 +95,7 @@ const ProjectDetail = () => {
           {projectImages.map((item, index) => (
             <div key={index} className="portfolio-item">
               <div className="portfolio-img">
-                <img src={item.image} alt={item.name} />
+                <LazyImage src={item.image} alt={item.name} />
               </div>
             </div>
           ))}
@@ -105,7 +106,7 @@ const ProjectDetail = () => {
             {currentImages.map((item, index) => (
               <div key={index} className="portfolio-item">
                 <div className="portfolio-img">
-                  <img src={item.image} alt={item.name} />
+                  <LazyImage src={item.image} alt={item.name} />
                 </div>
               </div>
             ))}

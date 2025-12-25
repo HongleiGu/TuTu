@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import LazyImage from '../components/LazyImage';
 
 const Portfolio = () => {
   const navigate = useNavigate();
@@ -32,7 +33,7 @@ const Portfolio = () => {
             style={{ cursor: 'pointer' }}
           >
             <div className="portfolio-img">
-              <img src={images[0]} alt={projectName} />
+              <LazyImage src={images[0]} alt={projectName} />
             </div>
             <div style={{ padding: '1.5rem', textAlign: 'center' }}>
               <h3>{projectName.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}</h3>
