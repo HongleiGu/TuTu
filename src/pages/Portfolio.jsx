@@ -1,31 +1,16 @@
 import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import img1 from '../assets/微信图片_20251225141344.jpg';
-import img2 from '../assets/微信图片_20251225141348.jpg';
-import img3 from '../assets/微信图片_20251225141350.jpg';
-import img4 from '../assets/微信图片_20251225141353.jpg';
-import img5 from '../assets/微信图片_20251225141357.jpg';
-import img6 from '../assets/微信图片_20251225141402.jpg';
-import img7 from '../assets/微信图片_20251225141406.jpg';
-import img8 from '../assets/微信图片_20251225141409.jpg';
-import img9 from '../assets/微信图片_20251225141414.jpg';
-import img10 from '../assets/微信图片_20251225141419.jpg';
 
 const Portfolio = () => {
   const [currentPage, setCurrentPage] = useState(0);
   
-  const artworks = [
-    { id: 1, image: img1 },
-    { id: 2, image: img2 },
-    { id: 3, image: img3 },
-    { id: 4, image: img4 },
-    { id: 5, image: img5 },
-    { id: 6, image: img6 },
-    { id: 7, image: img7 },
-    { id: 8, image: img8 },
-    { id: 9, image: img9 },
-    { id: 10, image: img10 },
-  ];
+  // Dynamically import all images from portfolio folder
+  const imageModules = import.meta.glob('../assets/portfolio/*.{jpg,jpeg,png,gif,webp}', { eager: true });
+  const artworks = Object.entries(imageModules).map(([path, module], index) => ({
+    id: index + 1,
+    image: module.default,
+    name: path.split('/').pop()
+  }));
 
   const itemsPerPage = 6;
   const totalPages = Math.ceil(artworks.length / itemsPerPage);

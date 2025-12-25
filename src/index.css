@@ -15,10 +15,24 @@
 
 body {
   font-family: var(--font-family);
-  background-color: var(--background-color);
+  background: linear-gradient(-45deg, #FFE5E5, #FFF0E5, #FFFACD, #FFE4F1, #E8F5E9);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
   color: var(--text-color);
   line-height: 1.6;
   min-height: 100vh;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 a {

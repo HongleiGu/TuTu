@@ -1,24 +1,32 @@
 import React from 'react';
 import { Instagram } from 'lucide-react';
-import photo from '../assets/photo.jpg';
+import photo2 from '../assets/photo2.jpg';
 
 const About = () => {
   return (
-    <div className="container about-section">
-      <div className="about-image">
-        <img src={photo} alt="Tutu Shiyun Hou" />
-      </div>
-      <div className="about-text">
-        <h2>About Me</h2>
-        <p style={{ margin: '1rem 0' }}>
-          Hello! I'm Tutu Shiyun Hou. I love creating cute and healing art.
-          This is my personal space where I share my works and thoughts.
-        </p>
-        <div className="social-links">
-          <a href="https://www.instagram.com/tutushiyun?igsh=MWFnZmJjaTUwMTJmeg==" target="_blank" rel="noopener noreferrer" className="btn" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Instagram size={20} />
-            Follow me on Instagram
-          </a>
+    <div className="container" style={{ paddingBottom: '4rem' }}>
+      <div style={{ position: 'relative', width: '100%', maxWidth: '1200px', margin: '3rem auto' }}>
+        <img src={photo2} alt="Tutu Shiyun Hou" style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '30px' }} />
+        <div style={{ 
+          position: 'absolute', 
+          top: '10%', 
+          left: '8%', 
+          maxWidth: '40%',
+          background: 'rgba(255, 255, 255, 0.9)',
+          padding: '2rem',
+          borderRadius: '20px',
+          boxShadow: '0 10px 30px rgba(0,0,0,0.15)'
+        }}>
+          <h2 style={{ marginBottom: '1rem' }}>About Me</h2>
+          <p style={{ margin: '1rem 0', lineHeight: '1.6' }}>
+            This is TuTu! A human who loves illustration and handmade crafts. I am currently studying Illustration and Animation as an undergraduate at Kingston University, London.
+          </p>
+          <div className="social-links">
+            <a href="https://www.instagram.com/tutushiyun?igsh=MWFnZmJjaTUwMTJmeg==" target="_blank" rel="noopener noreferrer" className="btn" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <Instagram size={20} />
+              Follow me on Instagram
+            </a>
+          </div>
         </div>
       </div>
     </div>
